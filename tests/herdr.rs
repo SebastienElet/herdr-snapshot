@@ -1,7 +1,10 @@
 use std::path::Path;
+use std::sync::Mutex;
 use std::time::Duration;
 
 use herdr_snapshot::herdr::{invoke, parse_reachability};
+
+static EXECUTABLE_FIXTURES: Mutex<()> = Mutex::new(());
 
 #[test]
 fn distinguishes_observed_unreachable_session_from_invalid_tool_response() {
@@ -20,6 +23,7 @@ fn distinguishes_observed_unreachable_session_from_invalid_tool_response() {
 
 #[test]
 fn missing_executable_is_an_error_without_echoing_path() {
+    let _fixture_guard = EXECUTABLE_FIXTURES.lock().unwrap();
     let error = invoke(
         Path::new("/nonexistent/PRIVATE_CONTENT"),
         "default",
@@ -28,6 +32,7 @@ fn missing_executable_is_an_error_without_echoing_path() {
     )
     .unwrap_err();
     assert!(!error.contains("PRIVATE_CONTENT"));
+    assert!(error.contains("NotFound"));
 }
 
 #[cfg(unix)]
@@ -43,6 +48,7 @@ fn executable(body: &str) -> (tempfile::TempDir, std::path::PathBuf) {
 #[cfg(unix)]
 #[test]
 fn forwards_explicit_session_and_read_only_arguments() {
+    let _fixture_guard = EXECUTABLE_FIXTURES.lock().unwrap();
     let (_dir, path) = executable("printf '%s\\n' \"$@\"");
     let bytes = invoke(&path, "example", &["pane", "list"], Duration::from_secs(1)).unwrap();
     assert_eq!(bytes, b"--session\nexample\npane\nlist\n");
@@ -51,6 +57,7 @@ fn forwards_explicit_session_and_read_only_arguments() {
 #[cfg(unix)]
 #[test]
 fn refuses_failure_timeout_and_oversized_output_without_leaking_diagnostics() {
+    let _fixture_guard = EXECUTABLE_FIXTURES.lock().unwrap();
     let (_dir, failed) = executable("printf 'PRIVATE_CONTENT' >&2; exit 1");
     assert!(
         !invoke(

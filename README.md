@@ -35,8 +35,9 @@ observer; sharing one intentionally shares its comparison baseline.
 | `2` | Argument, executable, protocol, storage or output error | Empty before output; interrupted stdout can be partial |
 
 A successful first observation is a change even for an empty or unreachable
-session. Errors before replacement preserve the previous snapshot. Diagnostics contain fixed messages,
-never raw Herdr stderr, JSON values or project paths.
+session. Errors before replacement preserve the previous snapshot. Diagnostics
+contain fixed messages and an OS error category, never raw Herdr stderr, JSON
+values or project paths.
 
 ## Signals and read boundary
 

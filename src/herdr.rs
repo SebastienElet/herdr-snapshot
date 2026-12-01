@@ -33,7 +33,7 @@ pub fn invoke(
         .stdout(writer)
         .stderr(Stdio::null())
         .spawn()
-        .map_err(|_| "cannot start Herdr executable")?;
+        .map_err(|error| format!("cannot start Herdr executable ({:?})", error.kind()))?;
     let mut child = RunningChild(child);
     let start = Instant::now();
     loop {

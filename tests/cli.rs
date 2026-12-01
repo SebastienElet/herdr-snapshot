@@ -3,15 +3,20 @@
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
 use std::process::{Command, Output};
+use std::sync::{Mutex, MutexGuard};
 
 use serde_json::{Value, json};
 
+static EXECUTABLE_FIXTURES: Mutex<()> = Mutex::new(());
+
 struct Scenario {
     directory: tempfile::TempDir,
+    _fixture_guard: MutexGuard<'static, ()>,
 }
 
 impl Scenario {
     fn new() -> Self {
+        let fixture_guard = EXECUTABLE_FIXTURES.lock().unwrap();
         let directory = tempfile::tempdir().unwrap();
         for (name, bytes) in [
             (
@@ -53,7 +58,10 @@ esac
         )
         .unwrap();
         fs::set_permissions(executable, fs::Permissions::from_mode(0o700)).unwrap();
-        Self { directory }
+        Self {
+            directory,
+            _fixture_guard: fixture_guard,
+        }
     }
 
     fn command(&self) -> Command {
