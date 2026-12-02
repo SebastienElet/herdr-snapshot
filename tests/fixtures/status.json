@@ -1,0 +1,41 @@
+{
+  "client": {
+    "version": "",
+    "channel": "",
+    "protocol": 22,
+    "endpoint_protocol_generation": 1,
+    "endpoint_capabilities": [
+      "",
+      "",
+      ""
+    ],
+    "remote_host_bridge": true,
+    "remote_bridge_idle_timeout": true,
+    "binary": "",
+    "session": null
+  },
+  "server": {
+    "status": "running",
+    "running": true,
+    "version": "",
+    "protocol": 22,
+    "capabilities": {
+      "live_handoff": true,
+      "detached_server_daemon": true,
+      "endpoint_protocol_generation": 1,
+      "surface_interest": true,
+      "health_check": true,
+      "ssh_agent_registration": true
+    },
+    "compatible": true,
+    "endpoint_compatible": true,
+    "socket": "",
+    "session": null,
+    "restart_needed": false,
+    "server_binary_stale": false
+  },
+  "update": {
+    "restart_needed": false,
+    "server_binary_stale": false
+  }
+}

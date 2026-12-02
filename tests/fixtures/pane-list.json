@@ -1,0 +1,45 @@
+{
+  "id": "cli:pane:list",
+  "result": {
+    "panes": [
+      {
+        "agent": "codex",
+        "agent_status": "idle",
+        "cwd": "",
+        "focused": false,
+        "foreground_cwd": "",
+        "pane_id": "w1:p1",
+        "revision": 5,
+        "scroll": {
+          "max_offset_from_bottom": 0,
+          "offset_from_bottom": 0,
+          "viewport_rows": 47
+        },
+        "tab_id": "w1:t1",
+        "terminal_id": "",
+        "terminal_title": "",
+        "terminal_title_stripped": "",
+        "workspace_id": "w1"
+      },
+      {
+        "agent_status": "unknown",
+        "cwd": "",
+        "focused": false,
+        "foreground_cwd": "",
+        "pane_id": "w2:p1",
+        "revision": 1,
+        "scroll": {
+          "max_offset_from_bottom": 0,
+          "offset_from_bottom": 0,
+          "viewport_rows": 47
+        },
+        "tab_id": "w2:t1",
+        "terminal_id": "",
+        "terminal_title": "",
+        "terminal_title_stripped": "",
+        "workspace_id": "w2"
+      }
+    ],
+    "type": "pane_list"
+  }
+}
